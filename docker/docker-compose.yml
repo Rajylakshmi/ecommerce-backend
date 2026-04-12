@@ -13,7 +13,16 @@ services:
       - "5433:5432"
     volumes:
       - user_pg_data:/var/lib/postgresql/data
-
+  payment-db:
+    image: postgres:15
+    container_name: payment-db
+    environment:
+      POSTGRES_DB: paymentdb
+      POSTGRES_USER: payment
+      POSTGRES_PASSWORD: payment
+    ports:
+      - "5435
+      :5432"
   postgres-order:
     image: postgres:15
     container_name: postgres-order
