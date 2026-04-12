@@ -8,7 +8,7 @@ services:
     environment:
       POSTGRES_DB: userdb
       POSTGRES_USER: user
-      POSTGRES_PASSWORD: password
+      POSTGRES_PASSWORD: ${PG_PWD}
     ports:
       - "5433:5432"
     volumes:
@@ -19,7 +19,7 @@ services:
     environment:
       POSTGRES_DB: paymentdb
       POSTGRES_USER: payment
-      POSTGRES_PASSWORD: payment
+      POSTGRES_PASSWORD: ${PG_PAY_PWD}
     ports:
       - "5435
       :5432"
@@ -29,7 +29,7 @@ services:
     environment:
       POSTGRES_DB: orderdb
       POSTGRES_USER: order
-      POSTGRES_PASSWORD: password
+      POSTGRES_PASSWORD: ${PG_ORDER_PWD}
     ports:
       - "5434:5432"
     volumes:
